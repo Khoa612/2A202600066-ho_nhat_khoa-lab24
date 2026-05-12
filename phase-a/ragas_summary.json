@@ -1,0 +1,9 @@
+{
+  "faithfulness": 1.0,
+  "answer_relevancy": 0.7026,
+  "context_precision": 0.906,
+  "context_recall": 0.8184,
+  "num_questions": 50,
+  "estimated_eval_cost_usd": 0.0,
+  "evaluator": "local_ragas_style_fallback"
+}
