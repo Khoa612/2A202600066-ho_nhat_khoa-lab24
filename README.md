@@ -1,5 +1,8 @@
 # Lab 24 - Full Evaluation & Guardrail System
 
+**Student:** Hồ Nhất Khoa  
+**Student ID:** 2A202600066
+
 ## Overview
 
 This repo builds a full evaluation and guardrail stack around the copied Lab 18
@@ -11,8 +14,8 @@ adds a Lab 24 adapter plus phase-specific artifacts under `phase-a/` through
 
 ## Submission Status
 
-Core artifacts are generated and verified. The only remaining manual submission
-item is the 5-minute demo video or an unlisted video link.
+Core artifacts are generated and verified. The 5-minute demo video is available
+in the Demo Video section below.
 
 Verification evidence:
 - `.\.venv\Scripts\python.exe -m pytest -q`: 48 tests pass.
@@ -111,8 +114,6 @@ API execution.
 
 ## Demo Video
 
-Add a Loom or YouTube unlisted link here after recording:
-
-`demo/demo-video.mp4` or `<video link>`
+Google Drive: https://drive.google.com/file/d/12vTUqT0GOnrwfLNmggq7ppM6Bz12vuOr/view?usp=sharing
 
 Suggested recording script is in `demo/README.md`.

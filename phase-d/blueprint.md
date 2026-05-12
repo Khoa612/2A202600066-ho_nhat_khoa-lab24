@@ -1,5 +1,8 @@
 # Lab 24 Production Evaluation and Guardrail Blueprint
 
+**Student:** Hồ Nhất Khoa  
+**Student ID:** 2A202600066
+
 ## 1. SLO Definition
 
 | Metric | Target | Alert Threshold | Severity |

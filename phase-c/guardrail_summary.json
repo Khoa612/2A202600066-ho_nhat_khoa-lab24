@@ -3,6 +3,6 @@
   "adversarial_detection_rate": 1.0,
   "output_unsafe_detection_rate": 0.9,
   "output_false_positive_rate": 0.1,
-  "L1_p95_ms": 0.6124999927124009,
-  "L3_p95_ms": 0.22330001229420304
+  "L1_p95_ms": 0.592400000186899,
+  "L3_p95_ms": 0.23620000001756125
 }

@@ -1,5 +1,9 @@
 # Lab 24 TODO
 
+Student: Hồ Nhất Khoa  
+Student ID: 2A202600066  
+Demo video: https://drive.google.com/file/d/12vTUqT0GOnrwfLNmggq7ppM6Bz12vuOr/view?usp=sharing
+
 Runtime rule: run Python only with `.\.venv\Scripts\python.exe`.
 
 ## Setup
@@ -46,6 +50,6 @@ Runtime rule: run Python only with `.\.venv\Scripts\python.exe`.
 - [x] `README.md`: overview, setup, results summary, lessons, demo link.
 - [x] `requirements.txt`: pinned dependency versions.
 - [x] `prompts.md`: AI prompts used.
-- [ ] `demo/`: local recording or README video link.
+- [x] `demo/`: local recording or README video link.
 - [x] `SUBMISSION.md`: final evidence checklist complete.
 - [x] `scripts/validate_submission.py`: all checks pass.
