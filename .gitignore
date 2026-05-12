@@ -11,3 +11,17 @@ qdrant_data/
 phase-a/*.tmp
 phase-b/*.tmp
 phase-c/*.tmp
+
+# Local course/source files not required in submission package
+lab24-student-edition*
+ASSIGNMENT_*.md
+RUBRIC.md
+analysis/
+templates/
+reports/ragas_report.json
+reports/naive_baseline_report.json
+
+# Local/generated media; submit a link in README or intentionally force-add final video.
+demo/*.mp4
+demo/*.mov
+demo/*.mkv

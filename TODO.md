@@ -7,7 +7,7 @@ Runtime rule: run Python only with `.\.venv\Scripts\python.exe`.
 - [x] Create virtual environment at `.venv`.
 - [x] Install dependencies into `.venv`.
 - [x] Confirm required keys: `OPENAI_API_KEY`, `GROQ_API_KEY`, `LANGSMITH_API_KEY`.
-- [ ] Initialize git history with meaningful commits.
+- [x] Initialize git history with meaningful commits.
 
 ## Phase A - RAGAS Evaluation (30 pts)
 - [x] `phase-a/testset_v1.csv`: at least 50 rows.

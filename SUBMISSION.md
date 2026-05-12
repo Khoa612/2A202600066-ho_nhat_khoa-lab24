@@ -65,4 +65,4 @@ lab24/
 - [x] Phase D blueprint covers SLOs, architecture, incidents, and cost.
 - [x] README includes total eval cost and current fallback results.
 - [x] `reports/api_smoke.json` confirms OpenAI, Groq safety model, and LangSmith auth checks.
-- [ ] Demo link or local demo file is available.
+- [ ] Demo link or local demo file is available. This is the only remaining manual item before final upload.

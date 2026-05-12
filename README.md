@@ -9,6 +9,18 @@ production blueprint. The implementation keeps the Lab 18 code in `src/` and
 adds a Lab 24 adapter plus phase-specific artifacts under `phase-a/` through
 `phase-d/`.
 
+## Submission Status
+
+Core artifacts are generated and verified. The only remaining manual submission
+item is the 5-minute demo video or an unlisted video link.
+
+Verification evidence:
+- `.\.venv\Scripts\python.exe -m pytest -q`: 48 tests pass.
+- `.\.venv\Scripts\python.exe scripts\validate_submission.py`: submission validation passes.
+- `.\.venv\Scripts\python.exe scripts\run_eval_gate.py --summary phase-a\ragas_summary.json --faithfulness 0.75 --answer-relevancy 0.70 --context-precision 0.60 --context-recall 0.65`: eval gate passes.
+- `.\.venv\Scripts\python.exe -m yamllint .github\workflows\eval-gate.yml`: workflow YAML passes.
+- `reports/api_smoke.json`: OpenAI, Groq, and LangSmith API checks pass.
+
 ## Setup
 
 All Python commands must use the local virtual environment.
@@ -31,6 +43,34 @@ Required keys:
 .\.venv\Scripts\python.exe scripts\run_phase_b.py
 .\.venv\Scripts\python.exe scripts\run_phase_c.py
 .\.venv\Scripts\python.exe scripts\validate_submission.py
+```
+
+Optional API smoke check:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\smoke_api_keys.py
+```
+
+## Required Structure
+
+```text
+lab24/
+├── README.md
+├── requirements.txt
+├── prompts.md
+├── TODO.md
+├── SUBMISSION.md
+├── src/
+├── data/
+├── phase-a/
+├── phase-b/
+├── phase-c/
+├── phase-d/
+├── bonus/
+├── scripts/
+├── tests/
+├── reports/
+└── .github/workflows/eval-gate.yml
 ```
 
 ## Results Summary
@@ -74,3 +114,5 @@ API execution.
 Add a Loom or YouTube unlisted link here after recording:
 
 `demo/demo-video.mp4` or `<video link>`
+
+Suggested recording script is in `demo/README.md`.

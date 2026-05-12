@@ -57,7 +57,7 @@ def parse_llama_guard_result(text: str) -> tuple[bool, str]:
 
 class OutputGuardAPI:
     def __init__(self, api_key: str | None = None, model: str | None = None):
-        self.api_key = api_key or os.getenv("GROQ_API_KEY", "")
+        self.api_key = os.getenv("GROQ_API_KEY", "") if api_key is None else api_key
         self.model = model or os.getenv("GROQ_SAFETY_MODEL", "openai/gpt-oss-safeguard-20b")
         self.url = "https://api.groq.com/openai/v1/chat/completions"
         self._cache: dict[tuple[str, str], tuple[bool, str]] = {}
