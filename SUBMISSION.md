@@ -5,8 +5,9 @@
 - `.env` must stay local and uncommitted.
 - Required keys:
   - `OPENAI_API_KEY`: RAG generation, RAGAS, LLM judge.
-  - `GROQ_API_KEY`: Llama Guard 3 API output guard.
-  - Optional `LANGSMITH_API_KEY` or Langfuse keys: evaluation logging.
+  - `GROQ_API_KEY`: Groq-hosted safety output guard.
+  - `GROQ_SAFETY_MODEL`: defaults to `openai/gpt-oss-safeguard-20b` because Groq currently decommissions `llama-guard-3-8b`.
+  - `LANGSMITH_API_KEY`: evaluation logging/API smoke check.
   - Optional `HF_TOKEN`: bonus classifiers or local safety models.
 
 ## Required Repo Tree
@@ -63,4 +64,5 @@ lab24/
 - [x] Phase C artifacts exist and include guardrail rates plus latency.
 - [x] Phase D blueprint covers SLOs, architecture, incidents, and cost.
 - [x] README includes total eval cost and current fallback results.
+- [x] `reports/api_smoke.json` confirms OpenAI, Groq safety model, and LangSmith auth checks.
 - [ ] Demo link or local demo file is available.

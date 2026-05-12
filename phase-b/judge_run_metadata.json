@@ -1,0 +1,5 @@
+{
+  "pairwise_rows": 30,
+  "kappa": 1.0,
+  "judge_backend": "openai"
+}

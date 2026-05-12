@@ -6,7 +6,7 @@ Runtime rule: run Python only with `.\.venv\Scripts\python.exe`.
 - [x] Copy Lab 18 RAG pipeline and corpus into Lab 24 workspace.
 - [x] Create virtual environment at `.venv`.
 - [x] Install dependencies into `.venv`.
-- [ ] Confirm required keys: `OPENAI_API_KEY`, `GROQ_API_KEY`.
+- [x] Confirm required keys: `OPENAI_API_KEY`, `GROQ_API_KEY`, `LANGSMITH_API_KEY`.
 - [ ] Initialize git history with meaningful commits.
 
 ## Phase A - RAGAS Evaluation (30 pts)

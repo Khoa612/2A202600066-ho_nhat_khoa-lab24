@@ -4,8 +4,8 @@
 
 | Bias | Measurement | Result | Interpretation |
 |---|---:|---:|---|
-| Position bias | A wins when listed first | 0.0% | Values above 55% require swap mitigation |
-| Length bias | Longer answer wins | 3.3% | High values indicate verbosity preference |
+| Position bias | A wins when listed first | 10.0% | Values above 55% require swap mitigation |
+| Length bias | Longer answer wins | 10.0% | High values indicate verbosity preference |
 
 ## Cohen Kappa
 

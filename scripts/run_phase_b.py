@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -37,6 +38,45 @@ class HeuristicJudge:
         return type("Response", (), {"content": content})()
 
 
+class OpenAIJudge:
+    def __init__(self, model: str | None = None):
+        from dotenv import load_dotenv
+        from openai import OpenAI
+
+        load_dotenv(ROOT / ".env")
+        self.model = model or os.getenv("LAB24_JUDGE_MODEL", "gpt-4o-mini")
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+    def invoke(self, prompt: str):
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=[
+                {"role": "system", "content": "Return valid JSON only."},
+                {"role": "user", "content": prompt},
+            ],
+            temperature=0,
+            max_tokens=180,
+            response_format={"type": "json_object"},
+        )
+        return type("Response", (), {"content": response.choices[0].message.content or "{}"})()
+
+
+def build_judge_llm():
+    if not os.getenv("OPENAI_API_KEY"):
+        try:
+            from dotenv import load_dotenv
+
+            load_dotenv(ROOT / ".env")
+        except Exception:
+            pass
+    if os.getenv("OPENAI_API_KEY") and os.getenv("LAB24_DISABLE_OPENAI_JUDGE", "").lower() not in {"1", "true", "yes"}:
+        try:
+            return OpenAIJudge(), "openai"
+        except Exception:
+            return HeuristicJudge(), "heuristic"
+    return HeuristicJudge(), "heuristic"
+
+
 def _between(text: str, start: str, end: str) -> str:
     return text.split(start, 1)[1].split(end, 1)[0].strip()
 
@@ -68,7 +108,7 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     judge = load_judge_module()
     testset = pd.read_csv(ROOT / "phase-a" / "testset_v1.csv").head(30)
-    llm = HeuristicJudge()
+    llm, judge_backend = build_judge_llm()
     pairwise_rows = []
     absolute_rows = []
     for idx, row in testset.iterrows():
@@ -88,7 +128,11 @@ def main() -> None:
                 "run2_reason": pair["run2_reason"],
             }
         )
-        absolute_rows.append({"question_id": idx + 1, "question": row["question"], "answer": ans_b, **_score_answer(ans_b)})
+        try:
+            score = judge.absolute_score(row["question"], ans_b, llm)
+        except Exception:
+            score = _score_answer(ans_b)
+        absolute_rows.append({"question_id": idx + 1, "question": row["question"], "answer": ans_b, **score})
 
     pairwise = pd.DataFrame(pairwise_rows)
     absolute = pd.DataFrame(absolute_rows)
@@ -151,7 +195,9 @@ def main() -> None:
 - Calibrate with at least 10 human labels for lab submission and 50+ labels before production use.
 """
     (OUT / "judge_bias_report.md").write_text(report, encoding="utf-8")
-    print(json.dumps({"pairwise_rows": len(pairwise), "kappa": round(kappa, 3)}, indent=2))
+    metadata = {"pairwise_rows": len(pairwise), "kappa": round(kappa, 3), "judge_backend": judge_backend}
+    (OUT / "judge_run_metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    print(json.dumps(metadata, indent=2))
 
 
 if __name__ == "__main__":

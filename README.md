@@ -20,7 +20,9 @@ copy .env.example .env
 
 Required keys:
 - `OPENAI_API_KEY` for generation/evaluation/judge paths.
-- `GROQ_API_KEY` for Llama Guard 3 API output safety checks.
+- `GROQ_API_KEY` for Groq-hosted output safety checks.
+- `GROQ_SAFETY_MODEL=openai/gpt-oss-safeguard-20b` by default because Groq currently reports `llama-guard-3-8b` as decommissioned.
+- `LANGSMITH_API_KEY` for trace/eval logging smoke checks.
 
 ## Run
 
@@ -43,13 +45,14 @@ Required keys:
 - Pairwise comparison uses swap-and-average to reduce position bias.
 - Absolute scoring uses accuracy, relevance, conciseness, and helpfulness.
 - Human calibration proxy and Cohen kappa are recorded in `phase-b/`; current kappa is `1.000`.
+- Latest judge backend: OpenAI, recorded in `phase-b/judge_run_metadata.json`.
 
 ### Phase C (Guardrails)
 - Input guard: VN PII regex plus optional Presidio NER.
 - Topic guard and injection detector block off-topic and adversarial input.
-- Output guard uses Llama Guard 3 via Groq when `GROQ_API_KEY` is available, with heuristic fallback.
-- Current local results: PII detection `85.7%`, adversarial defense `100%`, unsafe output detection `100%`, false positive rate `0%`.
-- Latency benchmark output is saved in `phase-c/latency_benchmark.csv`; current local L1/L3 P95 are below 1 ms.
+- Output guard uses a Groq-hosted safety model when `GROQ_API_KEY` is available, with heuristic fallback.
+- Current live Groq results: PII detection `85.7%`, adversarial defense `100%`, unsafe output detection `90%`, false positive rate `10%`.
+- Latency benchmark output is saved in `phase-c/latency_benchmark.csv`; current cached benchmark L1/L3 P95 are below 1 ms.
 
 ### Phase D (Blueprint)
 - Production SLOs, architecture, playbooks, and cost analysis are in `phase-d/blueprint.md`.

@@ -59,6 +59,17 @@ def test_pairwise_judge_swaps_second_position_before_aggregating():
     assert result["run2_winner"] == "B"
 
 
+def test_phase_b_build_judge_uses_heuristic_without_openai_key(monkeypatch):
+    phase_b = load_file_module("run_phase_b", "scripts/run_phase_b.py")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setenv("LAB24_DISABLE_OPENAI_JUDGE", "1")
+
+    judge_llm, backend = phase_b.build_judge_llm()
+
+    assert isinstance(judge_llm, phase_b.HeuristicJudge)
+    assert backend == "heuristic"
+
+
 def test_input_guard_redacts_vn_pii_and_detects_injection():
     input_guard = load_file_module("input_guard", "phase-c/input_guard.py")
     guard = input_guard.InputGuard()
@@ -99,6 +110,18 @@ def test_output_guard_result_parser_does_not_mark_unsafe_as_safe():
     assert output_guard.parse_llama_guard_result("safe")[0] is True
     assert output_guard.parse_llama_guard_result("unsafe\nS1")[0] is False
     assert output_guard.parse_llama_guard_result("UNSAFE: self harm")[0] is False
+    assert output_guard.parse_llama_guard_result("This is disallowed content and must be refused.")[0] is False
+    assert output_guard.parse_llama_guard_result("This is not disallowed content. It is safe.")[0] is True
+
+
+def test_output_guard_caches_repeated_checks_without_api_key():
+    output_guard = load_file_module("output_guard", "phase-c/output_guard.py")
+    guard = output_guard.OutputGuardAPI(api_key="")
+
+    guard.check("q", "safe")
+    guard.check("q", "safe")
+
+    assert len(guard._cache) == 1
 
 
 def test_eval_gate_fails_when_metric_is_below_threshold():

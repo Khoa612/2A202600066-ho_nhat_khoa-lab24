@@ -1,0 +1,19 @@
+{
+  "openai": {
+    "ok": true,
+    "model": "gpt-4o-mini-2024-07-18",
+    "content_prefix": "{\"ok\": true}"
+  },
+  "groq": {
+    "models_ok": true,
+    "models_status": 200,
+    "safety_ok": true,
+    "safety_status": 200,
+    "safety_model": "openai/gpt-oss-safeguard-20b",
+    "ok": true
+  },
+  "langsmith": {
+    "ok": true,
+    "project_seen": true
+  }
+}
